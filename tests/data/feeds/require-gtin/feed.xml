@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GTIN_MISSING is the one conditional rule: a listing with no GTIN is eligible
+  by default, and ineligible only when the gate is run with a GTIN required.
+  It therefore cannot live in invalid/feed.xml, where every product must fail
+  as loaded. This product is valid in every other respect, so the two gate
+  modes differ by exactly one finding.
+-->
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Require-GTIN fixture catalog</title>
+    <link>https://example.com</link>
+    <description>Eligible by default, ineligible when a GTIN is required</description>
+
+    <!-- GTIN_MISSING: no gtin element at all -->
+    <item>
+      <g:id>FAIL-GTIN-MISSING</g:id>
+      <g:title>Handmade Ceramic Bowl, Unbranded</g:title>
+      <g:description>Thrown and glazed in small batches; carries no manufacturer barcode.</g:description>
+      <g:link>https://example.com/products/bowl</g:link>
+      <g:image_link>https://cdn.example.com/images/bowl.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1450.00 INR</g:price>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A realistic mixed catalog: 48 products, 6 with defects (12.5% ineligible).
+  Real catalogs look like this, not like all-pass or all-fail. Use this for
+  demos and screenshots, and as the baseline when aggregate reporting changes.
+-->
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Mixed fixture catalog</title>
+    <link>https://example.in</link>
+    <description>48 products, 6 ineligible</description>
+
+    <item>
+      <g:id>SKU-0001</g:id>
+      <g:title>Basmati Rice 5kg - Small</g:title>
+      <g:description>Aged long-grain basmati, 5 kilogram bag.</g:description>
+      <g:link>https://example.in/p/1</g:link>
+      <g:image_link>https://cdn.example.in/img/1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>403.00 INR</g:price>
+      <g:gtin>8901123000019</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0002</g:id>
+      <g:title>Basmati Rice 5kg - Medium</g:title>
+      <g:description>Aged long-grain basmati, 5 kilogram bag.</g:description>
+      <g:link>https://example.in/p/2</g:link>
+      <g:image_link>https://cdn.example.in/img/2.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>2205.00 INR</g:price>
+      <g:gtin>8901123000026</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0003</g:id>
+      <g:title>Basmati Rice 5kg - Large</g:title>
+      <g:description>Aged long-grain basmati, 5 kilogram bag.</g:description>
+      <g:link>https://example.in/p/3</g:link>
+      <g:image_link>https://cdn.example.in/img/3.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1342.00 INR</g:price>
+      <g:gtin>8901123000033</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0004</g:id>
+      <g:title>Basmati Rice 5kg - Pack of 2</g:title>
+      <g:description>Aged long-grain basmati, 5 kilogram bag.</g:description>
+      <g:link>https://example.in/p/4</g:link>
+      <g:image_link>https://cdn.example.in/img/4.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4666.00 INR</g:price>
+      <g:gtin>8901123000040</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0005</g:id>
+      <g:title>Stainless Steel Tiffin 3-Tier - Small</g:title>
+      <g:description>Three-compartment insulated lunch carrier.</g:description>
+      <g:link>https://example.in/p/5</g:link>
+      <g:availability>in_stock</g:availability>
+      <g:price>3655.00 INR</g:price>
+      <g:gtin>8901123000057</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0006</g:id>
+      <g:title>Stainless Steel Tiffin 3-Tier - Medium</g:title>
+      <g:description>Three-compartment insulated lunch carrier.</g:description>
+      <g:link>https://example.in/p/6</g:link>
+      <g:image_link>https://cdn.example.in/img/6.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>443.00 INR</g:price>
+      <g:gtin>8901123000064</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0007</g:id>
+      <g:title>Stainless Steel Tiffin 3-Tier - Large</g:title>
+      <g:description>Three-compartment insulated lunch carrier.</g:description>
+      <g:link>https://example.in/p/7</g:link>
+      <g:image_link>https://cdn.example.in/img/7.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1990.00 INR</g:price>
+      <g:gtin>8901123000071</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0008</g:id>
+      <g:title>Stainless Steel Tiffin 3-Tier - Pack of 2</g:title>
+      <g:description>Three-compartment insulated lunch carrier.</g:description>
+      <g:link>https://example.in/p/8</g:link>
+      <g:image_link>https://cdn.example.in/img/8.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4338.00 INR</g:price>
+      <g:gtin>8901123000088</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0009</g:id>
+      <g:title>Cotton Bedsheet King - Small</g:title>
+      <g:description>200 thread count cotton bedsheet with two pillow covers.</g:description>
+      <g:link>https://example.in/p/9</g:link>
+      <g:image_link>https://cdn.example.in/img/9.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4796.00 INR</g:price>
+      <g:gtin>8901123000095</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0010</g:id>
+      <g:title>Cotton Bedsheet King - Medium</g:title>
+      <g:description>200 thread count cotton bedsheet with two pillow covers.</g:description>
+      <g:link>https://example.in/p/10</g:link>
+      <g:image_link>https://cdn.example.in/img/10.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4663.00 INR</g:price>
+      <g:gtin>8901123000101</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0011</g:id>
+      <g:title>Cotton Bedsheet King - Large</g:title>
+      <g:description>200 thread count cotton bedsheet with two pillow covers.</g:description>
+      <g:link>https://example.in/p/11</g:link>
+      <g:image_link>https://cdn.example.in/img/11.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>2004.00 INR</g:price>
+      <g:gtin>8901123000118</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0012</g:id>
+      <g:title>Cotton Bedsheet King - Pack of 2</g:title>
+      <g:description>200 thread count cotton bedsheet with two pillow covers.</g:description>
+      <g:link>https://example.in/p/12</g:link>
+      <g:image_link>https://cdn.example.in/img/12.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>2477.00 INR</g:price>
+      <g:gtin>8901123000128</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0013</g:id>
+      <g:title>Pressure Cooker 5L - Small</g:title>
+      <g:description>Hard-anodised induction-base pressure cooker.</g:description>
+      <g:link>https://example.in/p/13</g:link>
+      <g:image_link>https://cdn.example.in/img/13.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1506.00 INR</g:price>
+      <g:gtin>8901123000132</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0014</g:id>
+      <g:title>Pressure Cooker 5L - Medium</g:title>
+      <g:description>Hard-anodised induction-base pressure cooker.</g:description>
+      <g:link>https://example.in/p/14</g:link>
+      <g:image_link>https://cdn.example.in/img/14.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>2986.00 INR</g:price>
+      <g:gtin>8901123000149</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0015</g:id>
+      <g:title>Pressure Cooker 5L - Large</g:title>
+      <g:description>Hard-anodised induction-base pressure cooker.</g:description>
+      <g:link>https://example.in/p/15</g:link>
+      <g:image_link>https://cdn.example.in/img/15.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1472.00 INR</g:price>
+      <g:gtin>8901123000156</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0016</g:id>
+      <g:title>Pressure Cooker 5L - Pack of 2</g:title>
+      <g:description>Hard-anodised induction-base pressure cooker.</g:description>
+      <g:link>https://example.in/p/16</g:link>
+      <g:image_link>https://cdn.example.in/img/16.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>2956.00 INR</g:price>
+      <g:gtin>8901123000163</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0017</g:id>
+      <g:title>LED Bulb 9W Pack of 4 - Small</g:title>
+      <g:description>Cool daylight LED bulbs, B22 base.</g:description>
+      <g:link>https://example.in/p/17</g:link>
+      <g:image_link>https://cdn.example.in/img/17.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>958.00 INR</g:price>
+      <g:gtin>8901123000170</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0018</g:id>
+      <g:title>LED Bulb 9W Pack of 4 - Medium</g:title>
+      <g:description>Cool daylight LED bulbs, B22 base.</g:description>
+      <g:link>https://example.in/p/18</g:link>
+      <g:image_link>https://cdn.example.in/img/18.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>991.00 INR</g:price>
+      <g:gtin>8901123000187</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0019</g:id>
+      <g:title>LED Bulb 9W Pack of 4 - Large</g:title>
+      <g:description>Cool daylight LED bulbs, B22 base.</g:description>
+      <g:link>https://example.in/p/19</g:link>
+      <g:image_link>https://cdn.example.in/img/19.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>3016.00 INR</g:price>
+      <g:gtin>8901123000194</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0020</g:id>
+      <g:title>LED Bulb 9W Pack of 4 - Pack of 2</g:title>
+      <g:description>Cool daylight LED bulbs, B22 base.</g:description>
+      <g:link>https://example.in/p/20</g:link>
+      <g:image_link>https://cdn.example.in/img/20.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1299.00</g:price>
+      <g:gtin>8901123000200</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0021</g:id>
+      <g:title>Yoga Mat 6mm - Small</g:title>
+      <g:description>Non-slip TPE yoga mat with carry strap.</g:description>
+      <g:link>https://example.in/p/21</g:link>
+      <g:image_link>https://cdn.example.in/img/21.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>4591.00 INR</g:price>
+      <g:gtin>8901123000217</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0022</g:id>
+      <g:title>Yoga Mat 6mm - Medium</g:title>
+      <g:description>Non-slip TPE yoga mat with carry strap.</g:description>
+      <g:link>https://example.in/p/22</g:link>
+      <g:image_link>https://cdn.example.in/img/22.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>3299.00 INR</g:price>
+      <g:gtin>8901123000224</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0023</g:id>
+      <g:title>Yoga Mat 6mm - Large</g:title>
+      <g:description>Non-slip TPE yoga mat with carry strap.</g:description>
+      <g:link>https://example.in/p/23</g:link>
+      <g:image_link>https://cdn.example.in/img/23.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4721.00 INR</g:price>
+      <g:gtin>8901123000231</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0024</g:id>
+      <g:title>Yoga Mat 6mm - Pack of 2</g:title>
+      <g:description>Non-slip TPE yoga mat with carry strap.</g:description>
+      <g:link>https://example.in/p/24</g:link>
+      <g:image_link>https://cdn.example.in/img/24.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>3161.00 INR</g:price>
+      <g:gtin>8901123000248</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0025</g:id>
+      <g:title>Mixer Grinder 750W - Small</g:title>
+      <g:description>Three stainless steel jars, overload protection.</g:description>
+      <g:link>https://example.in/p/25</g:link>
+      <g:image_link>https://cdn.example.in/img/25.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>768.00 INR</g:price>
+      <g:gtin>8901123000255</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0026</g:id>
+      <g:title>Mixer Grinder 750W - Medium</g:title>
+      <g:description>Three stainless steel jars, overload protection.</g:description>
+      <g:link>https://example.in/p/26</g:link>
+      <g:image_link>https://cdn.example.in/img/26.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>2065.00 INR</g:price>
+      <g:gtin>8901123000262</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0027</g:id>
+      <g:title>Mixer Grinder 750W - Large</g:title>
+      <g:description>Three stainless steel jars, overload protection.</g:description>
+      <g:link>https://example.in/p/27</g:link>
+      <g:image_link>https://cdn.example.in/img/27.jpg</g:image_link>
+      <g:availability>Available</g:availability>
+      <g:price>852.00 INR</g:price>
+      <g:gtin>8901123000279</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0028</g:id>
+      <g:title>Mixer Grinder 750W - Pack of 2</g:title>
+      <g:description>Three stainless steel jars, overload protection.</g:description>
+      <g:link>https://example.in/p/28</g:link>
+      <g:image_link>https://cdn.example.in/img/28.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1026.00 INR</g:price>
+      <g:gtin>8901123000286</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0029</g:id>
+      <g:title>Wall Clock Silent Sweep - Small</g:title>
+      <g:description>Twelve-inch wall clock with silent movement.</g:description>
+      <g:link>https://example.in/p/29</g:link>
+      <g:image_link>https://cdn.example.in/img/29.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>2476.00 INR</g:price>
+      <g:gtin>8901123000293</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0030</g:id>
+      <g:title>Wall Clock Silent Sweep - Medium</g:title>
+      <g:description>Twelve-inch wall clock with silent movement.</g:description>
+      <g:link>https://example.in/p/30</g:link>
+      <g:image_link>https://cdn.example.in/img/30.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>3187.00 INR</g:price>
+      <g:gtin>8901123000309</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0031</g:id>
+      <g:title>Wall Clock Silent Sweep - Large</g:title>
+      <g:description>Twelve-inch wall clock with silent movement.</g:description>
+      <g:link>https://example.in/p/31</g:link>
+      <g:image_link>https://cdn.example.in/img/31.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>3231.00 INR</g:price>
+      <g:gtin>8901123000316</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0032</g:id>
+      <g:title>Wall Clock Silent Sweep - Pack of 2</g:title>
+      <g:description>Twelve-inch wall clock with silent movement.</g:description>
+      <g:link>https://example.in/p/32</g:link>
+      <g:image_link>https://cdn.example.in/img/32.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1915.00 INR</g:price>
+      <g:gtin>8901123000323</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0033</g:id>
+      <g:title>Steel Water Bottle 1L - Small</g:title>
+      <g:description>Single-wall stainless bottle, leakproof cap.</g:description>
+      <g:link>https://example.in/p/33</g:link>
+      <g:image_link>https://cdn.example.in/img/33.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>783.00 INR</g:price>
+      <g:gtin>8901123000330</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0034</g:id>
+      <g:title>Steel Water Bottle 1L - Medium</g:title>
+      <g:description>Single-wall stainless bottle, leakproof cap.</g:description>
+      <g:link>/p/34</g:link>
+      <g:image_link>https://cdn.example.in/img/34.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4574.00 INR</g:price>
+      <g:gtin>8901123000347</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0035</g:id>
+      <g:title>Steel Water Bottle 1L - Large</g:title>
+      <g:description>Single-wall stainless bottle, leakproof cap.</g:description>
+      <g:link>https://example.in/p/35</g:link>
+      <g:image_link>https://cdn.example.in/img/35.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1537.00 INR</g:price>
+      <g:gtin>8901123000354</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0036</g:id>
+      <g:title>Steel Water Bottle 1L - Pack of 2</g:title>
+      <g:description>Single-wall stainless bottle, leakproof cap.</g:description>
+      <g:link>https://example.in/p/36</g:link>
+      <g:image_link>https://cdn.example.in/img/36.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>3307.00 INR</g:price>
+      <g:gtin>8901123000361</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0037</g:id>
+      <g:title>Door Mat Coir - Small</g:title>
+      <g:description>Natural coir entrance mat, 40 by 60 centimetres.</g:description>
+      <g:link>https://example.in/p/37</g:link>
+      <g:image_link>https://cdn.example.in/img/37.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4761.00 INR</g:price>
+      <g:gtin>8901123000378</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0038</g:id>
+      <g:title>Door Mat Coir - Medium</g:title>
+      <g:description>Natural coir entrance mat, 40 by 60 centimetres.</g:description>
+      <g:link>https://example.in/p/38</g:link>
+      <g:image_link>https://cdn.example.in/img/38.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>2855.00 INR</g:price>
+      <g:gtin>8901123000385</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0039</g:id>
+      <g:title>Door Mat Coir - Large</g:title>
+      <g:description>Natural coir entrance mat, 40 by 60 centimetres.</g:description>
+      <g:link>https://example.in/p/39</g:link>
+      <g:image_link>https://cdn.example.in/img/39.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>2075.00 INR</g:price>
+      <g:gtin>8901123000392</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0040</g:id>
+      <g:title>Door Mat Coir - Pack of 2</g:title>
+      <g:description>Natural coir entrance mat, 40 by 60 centimetres.</g:description>
+      <g:link>https://example.in/p/40</g:link>
+      <g:image_link>https://cdn.example.in/img/40.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>2783.00 INR</g:price>
+      <g:gtin>8901123000408</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0041</g:id>
+      <g:title>Masala Dabba 7 Bowls - Small</g:title>
+      <g:description>Round steel spice box with seven inner bowls.</g:description>
+      <g:link>https://example.in/p/41</g:link>
+      <g:image_link>https://cdn.example.in/img/41.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>2392.00 INR</g:price>
+      <g:gtin>8901123000415</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0042</g:id>
+      <g:title>Masala Dabba 7 Bowls - Medium</g:title>
+      <g:description>Round steel spice box with seven inner bowls.</g:description>
+      <g:link>https://example.in/p/42</g:link>
+      <g:image_link>https://cdn.example.in/img/42.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1927.00 INR</g:price>
+      <g:gtin>0212345678909</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0043</g:id>
+      <g:title>Masala Dabba 7 Bowls - Large</g:title>
+      <g:description>Round steel spice box with seven inner bowls.</g:description>
+      <g:link>https://example.in/p/43</g:link>
+      <g:image_link>https://cdn.example.in/img/43.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1940.00 INR</g:price>
+      <g:gtin>8901123000439</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0044</g:id>
+      <g:title>Masala Dabba 7 Bowls - Pack of 2</g:title>
+      <g:description>Round steel spice box with seven inner bowls.</g:description>
+      <g:link>https://example.in/p/44</g:link>
+      <g:image_link>https://cdn.example.in/img/44.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>3440.00 INR</g:price>
+      <g:gtin>8901123000446</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0045</g:id>
+      <g:title>Bath Towel 500 GSM - Small</g:title>
+      <g:description>Combed cotton bath towel, quick dry.</g:description>
+      <g:link>https://example.in/p/45</g:link>
+      <g:image_link>https://cdn.example.in/img/45.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>1369.00 INR</g:price>
+      <g:gtin>8901123000453</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0046</g:id>
+      <g:title>Bath Towel 500 GSM - Medium</g:title>
+      <g:description>Combed cotton bath towel, quick dry.</g:description>
+      <g:link>https://example.in/p/46</g:link>
+      <g:image_link>https://cdn.example.in/img/46.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1342.00 INR</g:price>
+      <g:gtin>8901123000460</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0047</g:id>
+      <g:title>Bath Towel 500 GSM - Large</g:title>
+      <g:description>Combed cotton bath towel, quick dry.</g:description>
+      <g:link>https://example.in/p/47</g:link>
+      <g:image_link>https://cdn.example.in/img/47.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4797.00 INR</g:price>
+      <g:gtin>8901123000477</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>SKU-0048</g:id>
+      <g:title>Bath Towel 500 GSM - Pack of 2</g:title>
+      <g:description>Combed cotton bath towel, quick dry.</g:description>
+      <g:link>https://example.in/p/48</g:link>
+      <g:image_link>https://cdn.example.in/img/48.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4987.00 INR</g:price>
+      <g:gtin>8901123000484</g:gtin>
+      <g:brand>Example India</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+  </channel>
+</rss>

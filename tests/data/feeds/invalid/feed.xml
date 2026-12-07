@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Each product here fails exactly one rule, named in its id, so a test can
+  assert the gate produces that reason code and no other. When you propose
+  a new rule, add a product here that isolates it the same way.
+-->
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Invalid fixture catalog</title>
+    <link>https://example.com</link>
+    <description>One product per failure mode</description>
+
+    <!-- REQUIRED_ATTRIBUTE_MISSING: no image_link -->
+    <item>
+      <g:id>FAIL-MISSING-IMAGE</g:id>
+      <g:title>Wool Throw Blanket</g:title>
+      <g:description>Lambswool throw, 130 by 180 centimetres, woven in a herringbone pattern.</g:description>
+      <g:link>https://example.com/products/throw</g:link>
+      <g:availability>in_stock</g:availability>
+      <g:price>4200.00 INR</g:price>
+      <g:gtin>5060123456783</g:gtin>
+    </item>
+
+    <!-- GTIN_CHECK_DIGIT: final digit is 2, arithmetic requires 1 -->
+    <item>
+      <g:id>FAIL-CHECK-DIGIT</g:id>
+      <g:title>Bamboo Cutting Board, Large</g:title>
+      <g:description>End-grain bamboo board with a juice groove and recessed handholds.</g:description>
+      <g:link>https://example.com/products/board</g:link>
+      <g:image_link>https://cdn.example.com/images/board.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1650.00 INR</g:price>
+      <g:gtin>4006381333932</g:gtin>
+    </item>
+
+    <!-- GTIN_RESTRICTED_PREFIX: 02 is restricted circulation -->
+    <item>
+      <g:id>FAIL-PREFIX-02</g:id>
+      <g:title>Variable Weight Cheese Wedge</g:title>
+      <g:description>In-store weighed item carrying a restricted circulation number.</g:description>
+      <g:link>https://example.com/products/cheese</g:link>
+      <g:image_link>https://cdn.example.com/images/cheese.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>540.00 INR</g:price>
+      <g:gtin>0212345678909</g:gtin>
+    </item>
+
+    <!-- GTIN_RESTRICTED_PREFIX: leading 2 is restricted circulation -->
+    <item>
+      <g:id>FAIL-PREFIX-2</g:id>
+      <g:title>Store-Packed Trail Mix 400g</g:title>
+      <g:description>Packed and labelled in store, so it carries a restricted number.</g:description>
+      <g:link>https://example.com/products/trail-mix</g:link>
+      <g:image_link>https://cdn.example.com/images/trail-mix.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>390.00 INR</g:price>
+      <g:gtin>2012345678903</g:gtin>
+    </item>
+
+    <!-- GTIN_COUPON_PREFIX: 99 identifies a coupon, not a trade item -->
+    <item>
+      <g:id>FAIL-PREFIX-99</g:id>
+      <g:title>Ten Percent Off Voucher</g:title>
+      <g:description>A coupon mistakenly submitted as a product.</g:description>
+      <g:link>https://example.com/products/voucher</g:link>
+      <g:image_link>https://cdn.example.com/images/voucher.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>100.00 INR</g:price>
+      <g:gtin>9912345678909</g:gtin>
+    </item>
+
+    <!-- AVAILABILITY_INVALID: 'available' is not in the allowed set -->
+    <item>
+      <g:id>FAIL-AVAILABILITY</g:id>
+      <g:title>Linen Pillowcase Pair</g:title>
+      <g:description>Stonewashed European linen, envelope closure, standard size.</g:description>
+      <g:link>https://example.com/products/pillowcase</g:link>
+      <g:image_link>https://cdn.example.com/images/pillowcase.jpg</g:image_link>
+      <g:availability>available</g:availability>
+      <g:price>1890.00 INR</g:price>
+      <g:gtin>6123456789016</g:gtin>
+    </item>
+
+    <!-- PRICE_NO_CURRENCY: amount with no ISO 4217 code -->
+    <item>
+      <g:id>FAIL-PRICE-CURRENCY</g:id>
+      <g:title>Cast Iron Skillet, 26cm</g:title>
+      <g:description>Pre-seasoned cast iron skillet with a helper handle.</g:description>
+      <g:link>https://example.com/products/skillet</g:link>
+      <g:image_link>https://cdn.example.com/images/skillet.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>2399.00</g:price>
+      <g:gtin>8901234567890</g:gtin>
+    </item>
+
+    <!-- URL_NOT_ABSOLUTE: relative link -->
+    <item>
+      <g:id>FAIL-RELATIVE-URL</g:id>
+      <g:title>Glass Storage Jar Set of Three</g:title>
+      <g:description>Borosilicate jars with bamboo lids and silicone seals.</g:description>
+      <g:link>/products/jars</g:link>
+      <g:image_link>https://cdn.example.com/images/jars.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1250.00 INR</g:price>
+      <g:gtin>4006381333931</g:gtin>
+    </item>
+
+    <!-- TITLE_TOO_LONG: title is 166 chars, limit is 150 -->
+    <item>
+      <g:id>FAIL-TITLE-TOO-LONG</g:id>
+      <g:title>Heavyweight Ribbed Cotton Crew Neck Sweater in Charcoal Marl with Reinforced Shoulder Seams, Ribbed Cuffs and Hem, Available in Sizes Small Through Triple Extra Large</g:title>
+      <g:description>Mill-finished cotton goods, inspected before dispatch.</g:description>
+      <g:link>https://example.com/products/sweater</g:link>
+      <g:image_link>https://cdn.example.com/images/sweater.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>3200.00 INR</g:price>
+      <g:gtin>8901123010001</g:gtin>
+    </item>
+
+    <!-- DESCRIPTION_TOO_LONG: description is 5040 chars, limit is 5000 -->
+    <item>
+      <g:id>FAIL-DESCRIPTION-TOO-LONG</g:id>
+      <g:title>Mill-Finished Cotton Napkin Set of Four</g:title>
+      <g:description>Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinder frame, this piece is finished by hand and inspected against a nine-point checklist before it leaves the mill. Woven from long-staple cotton on a double-cylinde</g:description>
+      <g:link>https://example.com/products/napkins</g:link>
+      <g:image_link>https://cdn.example.com/images/napkins.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>890.00 INR</g:price>
+      <g:gtin>8901123010018</g:gtin>
+    </item>
+
+    <!-- GTIN_BAD_LENGTH: 11 digits is not one of (8, 12, 13, 14) -->
+    <item>
+      <g:id>FAIL-GTIN-LENGTH</g:id>
+      <g:title>Enamel Mug 350ml</g:title>
+      <g:description>Mill-finished cotton goods, inspected before dispatch.</g:description>
+      <g:link>https://example.com/products/mug</g:link>
+      <g:image_link>https://cdn.example.com/images/mug.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>450.00 INR</g:price>
+      <g:gtin>89011230100</g:gtin>
+    </item>
+
+    <!-- GTIN_NOT_NUMERIC: contains a letter -->
+    <item>
+      <g:id>FAIL-GTIN-NOT-NUMERIC</g:id>
+      <g:title>Jute Shopping Basket</g:title>
+      <g:description>Mill-finished cotton goods, inspected before dispatch.</g:description>
+      <g:link>https://example.com/products/basket</g:link>
+      <g:image_link>https://cdn.example.com/images/basket.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>760.00 INR</g:price>
+      <g:gtin>89011230100X</g:gtin>
+    </item>
+
+    <!-- PRICE_UNPARSEABLE: amount is not a number -->
+    <item>
+      <g:id>FAIL-PRICE-UNPARSEABLE</g:id>
+      <g:title>Beeswax Food Wrap, Set of Three</g:title>
+      <g:description>Mill-finished cotton goods, inspected before dispatch.</g:description>
+      <g:link>https://example.com/products/wrap</g:link>
+      <g:image_link>https://cdn.example.com/images/wrap.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>N/A INR</g:price>
+      <g:gtin>8901123010049</g:gtin>
+    </item>
+
+    <!-- PRICE_NOT_POSITIVE: amount is not above zero -->
+    <item>
+      <g:id>FAIL-PRICE-ZERO</g:id>
+      <g:title>Sample Sachet, Promotional</g:title>
+      <g:description>Mill-finished cotton goods, inspected before dispatch.</g:description>
+      <g:link>https://example.com/products/sachet</g:link>
+      <g:image_link>https://cdn.example.com/images/sachet.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 INR</g:price>
+      <g:gtin>8901123010056</g:gtin>
+    </item>
+
+    <!-- PRICE_CURRENCY_INVALID: 'RUPEES' is not a 3-letter ISO 4217 code -->
+    <item>
+      <g:id>FAIL-PRICE-CURRENCY-CODE</g:id>
+      <g:title>Terracotta Planter, Medium</g:title>
+      <g:description>Mill-finished cotton goods, inspected before dispatch.</g:description>
+      <g:link>https://example.com/products/planter</g:link>
+      <g:image_link>https://cdn.example.com/images/planter.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1200.00 RUPEES</g:price>
+      <g:gtin>8901123010063</g:gtin>
+    </item>
+
+    <!-- GTIN_RESTRICTED_PREFIX: 04 is restricted circulation -->
+    <item>
+      <g:id>FAIL-PREFIX-04</g:id>
+      <g:title>In-Store Weighed Olives 200g</g:title>
+      <g:description>Mill-finished cotton goods, inspected before dispatch.</g:description>
+      <g:link>https://example.com/products/olives</g:link>
+      <g:image_link>https://cdn.example.com/images/olives.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>320.00 INR</g:price>
+      <g:gtin>0401234567893</g:gtin>
+    </item>
+
+    <!-- GTIN_COUPON_PREFIX: 05 identifies a coupon -->
+    <item>
+      <g:id>FAIL-PREFIX-05</g:id>
+      <g:title>Loyalty Coupon, Five Percent</g:title>
+      <g:description>Mill-finished cotton goods, inspected before dispatch.</g:description>
+      <g:link>https://example.com/products/coupon-05</g:link>
+      <g:image_link>https://cdn.example.com/images/coupon-05.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>50.00 INR</g:price>
+      <g:gtin>0501234567890</g:gtin>
+    </item>
+
+    <!-- GTIN_COUPON_PREFIX: 98 identifies a coupon -->
+    <item>
+      <g:id>FAIL-PREFIX-98</g:id>
+      <g:title>Common Currency Voucher</g:title>
+      <g:description>Mill-finished cotton goods, inspected before dispatch.</g:description>
+      <g:link>https://example.com/products/coupon-98</g:link>
+      <g:image_link>https://cdn.example.com/images/coupon-98.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>75.00 INR</g:price>
+      <g:gtin>9801234567892</g:gtin>
+    </item>
+
+  </channel>
+</rss>

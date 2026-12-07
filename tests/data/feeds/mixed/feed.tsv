@@ -1,0 +1,11 @@
+id	title	description	link	image_link	availability	price	gtin
+SKU-0001	Basmati Rice 5kg - Small	Aged long-grain basmati, 5 kilogram bag.	https://example.in/p/1	https://cdn.example.in/img/1.jpg	in_stock	403.00 INR	8901123000019
+SKU-0002	Basmati Rice 5kg - Medium	Aged long-grain basmati, 5 kilogram bag.	https://example.in/p/2	https://cdn.example.in/img/2.jpg	in_stock	2205.00 INR	8901123000026
+SKU-0003	Basmati Rice 5kg - Large	Aged long-grain basmati, 5 kilogram bag.	https://example.in/p/3	https://cdn.example.in/img/3.jpg	in_stock	1342.00 INR	8901123000033
+SKU-0004	Basmati Rice 5kg - Pack of 2	Aged long-grain basmati, 5 kilogram bag.	https://example.in/p/4	https://cdn.example.in/img/4.jpg	in_stock	4666.00 INR	8901123000040
+SKU-0005	Stainless Steel Tiffin 3-Tier - Small	Three-compartment insulated lunch carrier.	https://example.in/p/5		in_stock	3655.00 INR	8901123000057
+SKU-0006	Stainless Steel Tiffin 3-Tier - Medium	Three-compartment insulated lunch carrier.	https://example.in/p/6	https://cdn.example.in/img/6.jpg	in_stock	443.00 INR	8901123000064
+SKU-0007	Stainless Steel Tiffin 3-Tier - Large	Three-compartment insulated lunch carrier.	https://example.in/p/7	https://cdn.example.in/img/7.jpg	in_stock	1990.00 INR	8901123000071
+SKU-0008	Stainless Steel Tiffin 3-Tier - Pack of 2	Three-compartment insulated lunch carrier.	https://example.in/p/8	https://cdn.example.in/img/8.jpg	in_stock	4338.00 INR	8901123000088
+SKU-0009	Cotton Bedsheet King - Small	200 thread count cotton bedsheet with two pillow covers.	https://example.in/p/9	https://cdn.example.in/img/9.jpg	in_stock	4796.00 INR	8901123000095
+SKU-0010	Cotton Bedsheet King - Medium	200 thread count cotton bedsheet with two pillow covers.	https://example.in/p/10	https://cdn.example.in/img/10.jpg	in_stock	4663.00 INR	8901123000101

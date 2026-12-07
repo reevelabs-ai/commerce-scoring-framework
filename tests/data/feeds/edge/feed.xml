@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Edge cases that must all PASS. These exist because each one has broken a
+  naive implementation at some point: short and long GTIN forms, the GTIN-14
+  packaging indicator, separator characters inside the identifier, and
+  non-Latin text. The gate must exit 0 on this file.
+-->
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Edge case fixture</title>
+    <link>https://example.in</link>
+    <description>Forms that must validate</description>
+
+    <!-- GTIN-8, valid -->
+    <item>
+      <g:id>EDGE-GTIN8</g:id>
+      <g:title>Short Identifier Item</g:title>
+      <g:description>Checks that an 8-digit GTIN is accepted and prefix-padded correctly.</g:description>
+      <g:link>https://example.in/p/edge-gtin8</g:link>
+      <g:image_link>https://cdn.example.in/img/edge-gtin8.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>999.00 INR</g:price>
+      <g:gtin>76123450</g:gtin>
+    </item>
+    <!-- GTIN-12 (UPC), valid -->
+    <item>
+      <g:id>EDGE-GTIN12</g:id>
+      <g:title>UPC Identifier Item</g:title>
+      <g:description>Checks a 12-digit UPC validates and pads to 13 for prefix reading.</g:description>
+      <g:link>https://example.in/p/edge-gtin12</g:link>
+      <g:image_link>https://cdn.example.in/img/edge-gtin12.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>999.00 INR</g:price>
+      <g:gtin>036000291452</g:gtin>
+    </item>
+    <!-- GTIN-14 with packaging indicator 1, valid -->
+    <item>
+      <g:id>EDGE-GTIN14</g:id>
+      <g:title>Case Pack Item</g:title>
+      <g:description>Checks the packaging indicator is skipped when reading the prefix.</g:description>
+      <g:link>https://example.in/p/edge-gtin14</g:link>
+      <g:image_link>https://cdn.example.in/img/edge-gtin14.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>999.00 INR</g:price>
+      <g:gtin>18901123000016</g:gtin>
+    </item>
+    <!-- valid GTIN-13 carrying hyphens and spaces -->
+    <item>
+      <g:id>EDGE-SEPARATORS</g:id>
+      <g:title>Separator Tolerance Item</g:title>
+      <g:description>Checks hyphens and spaces are stripped before validation.</g:description>
+      <g:link>https://example.in/p/edge-separators</g:link>
+      <g:image_link>https://cdn.example.in/img/edge-separators.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>999.00 INR</g:price>
+      <g:gtin>4-006 381 333931</g:gtin>
+    </item>
+    <!-- Devanagari title and description -->
+    <item>
+      <g:id>EDGE-UNICODE</g:id>
+      <g:title>सूती की कमीज़</g:title>
+      <g:description>मुलायम सूती कपडे से बनी कमीज़।</g:description>
+      <g:link>https://example.in/p/edge-unicode</g:link>
+      <g:image_link>https://cdn.example.in/img/edge-unicode.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>999.00 INR</g:price>
+      <g:gtin>8901123999993</g:gtin>
+    </item>
+  </channel>
+</rss>

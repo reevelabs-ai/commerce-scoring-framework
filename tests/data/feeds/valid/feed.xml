@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Every product here passes Layer 0. Use this fixture to confirm a change
+  has not introduced a false positive: the gate must exit 0 on this file.
+-->
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Valid fixture catalog</title>
+    <link>https://example.com</link>
+    <description>Products that pass the eligibility gate</description>
+
+    <item>
+      <g:id>SKU-0001</g:id>
+      <g:title>Stainless Steel Insulated Water Bottle 750ml</g:title>
+      <g:description>Double-walled vacuum flask that keeps drinks cold for 24 hours and hot for 12. Leakproof lid, powder-coated finish.</g:description>
+      <g:link>https://example.com/products/bottle-750</g:link>
+      <g:image_link>https://cdn.example.com/images/bottle-750-front.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1499.00 INR</g:price>
+      <g:gtin>4006381333931</g:gtin>
+      <g:brand>Example Brand</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+
+    <item>
+      <g:id>SKU-0002</g:id>
+      <g:title>Cotton Oxford Shirt, Long Sleeve, Navy</g:title>
+      <g:description>Mid-weight combed cotton oxford with a button-down collar and a single chest pocket. Machine washable.</g:description>
+      <g:link>https://example.com/products/oxford-navy</g:link>
+      <g:image_link>https://cdn.example.com/images/oxford-navy.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>2750.00 INR</g:price>
+      <g:gtin>5060123456783</g:gtin>
+      <g:brand>Example Brand</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+
+    <!-- Plain RSS spelling for title, description and link. Merchant Center
+         accepts both, so the reader must accept both too. -->
+    <item>
+      <g:id>SKU-0003</g:id>
+      <title>Ceramic Pour-Over Coffee Dripper</title>
+      <description>Single-cup ceramic dripper with a spiral rib interior for even extraction. Fits size 02 paper filters.</description>
+      <link>https://example.com/products/pour-over</link>
+      <g:image_link>https://cdn.example.com/images/pour-over.jpg</g:image_link>
+      <g:availability>preorder</g:availability>
+      <g:price>1899.00 INR</g:price>
+      <g:gtin>7345678901239</g:gtin>
+      <g:brand>Example Brand</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+
+  </channel>
+</rss>
