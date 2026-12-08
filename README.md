@@ -5,11 +5,11 @@
 **Measure what product-content enrichment is actually worth.**
 
 Score every product page for retrieval visibility, answerability, persuasion and
-enrichment headroom, **before and after** enrichment, from one engine that you
+expected visibility gain, **before and after** enrichment, from one engine that you
 can call from Python, the command line or a REST API.
 
 [![CI](https://github.com/reevelabs-ai/commerce-scoring-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/reevelabs-ai/commerce-scoring-framework/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12-blue)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 [![Typed](https://img.shields.io/badge/typing-typed-informational)](src/commerce_scoring/py.typed)
 
@@ -319,9 +319,10 @@ tests/          unit + channel tests; data/feeds/ Stage 0 fixtures
 
 ## Quality bar
 
-- 123 tests cover the model, ingestion, the engine, each metric, the Stage 0
+- 203 tests cover the model, ingestion, the engine, each metric, the Stage 0
   gate, the service, and the CLI and REST channels (the channels are driven
-  without sockets).
+  without sockets). Every Stage 0 reason code has a feed fixture that isolates
+  it, and a test fails if a new rule ships without one.
 - CI runs on Python 3.9 – 3.12, with lint, packaging and example runs.
 - A **dependency guard** runs the gate in a subprocess and fails if it has
   pulled numpy or scipy, so Stage 0 stays installable-free.

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "commerce-scoring-framework"
 dynamic = ["version"]
-description = "Measure what product-content enrichment is worth: retrieval visibility, answerability, persuasion and enrichment headroom, scored before and after."
+description = "Measure what product-content enrichment is worth: retrieval visibility, answerability, persuasion and expected visibility gain, scored before and after."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"
@@ -26,6 +26,7 @@ classifiers = [
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Office/Business :: Financial :: Point-Of-Sale",
   "Topic :: Scientific/Engineering :: Information Analysis",
   "Topic :: Text Processing :: Indexing",
