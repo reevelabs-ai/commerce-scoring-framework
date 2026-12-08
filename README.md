@@ -323,8 +323,9 @@ tests/          unit + channel tests; data/feeds/ Stage 0 fixtures
   gate, the service, and the CLI and REST channels (the channels are driven
   without sockets). Every Stage 0 reason code has a feed fixture that isolates
   it, and a test fails if a new rule ships without one.
-- CI runs on Python 3.9 – 3.12, with lint, packaging and example runs.
-- A **dependency guard** runs the gate in a subprocess and fails if it has
+- CI runs the suite on Python 3.10 – 3.13, with lint, packaging and example
+  runs. The Stage 0 gate is additionally exercised on Python 3.9 — the oldest
+  interpreter the package supports, and the system Python on RHEL 9.- A **dependency guard** runs the gate in a subprocess and fails if it has
   pulled numpy or scipy, so Stage 0 stays installable-free.
 - A **guard test** keeps machine-local paths out of shipped code, so the
   library, examples and docs stay reproducible on any machine.
