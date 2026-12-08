@@ -1,0 +1,14 @@
+{
+  "pairs": [
+    {
+      "id": "sku-1",
+      "label": "Insulated Bottle",
+      "category": ["Outdoor", "Hydration"],
+      "pre":  {"name": "Bottle", "color": "Blue"},
+      "post": {"name": "Insulated Stainless Steel Water Bottle 32 oz — Blue",
+               "color": "Blue", "material": "18/8 stainless steel",
+               "capacity": "32 oz", "feature": "Keeps drinks cold 24 hours, hot 12 hours",
+               "faq": "Is it dishwasher safe? Yes, the lid and body are dishwasher safe."}
+    }
+  ]
+}

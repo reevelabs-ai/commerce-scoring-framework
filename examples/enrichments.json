@@ -1,0 +1,33 @@
+[
+  {
+    "key": "https://shop.example.com/p/linen-shirt",
+    "model": "example-enricher-v1",
+    "name": "Relaxed-Fit Linen Button-Down Shirt — White",
+    "category": ["Men", "Clothing", "Shirts", "Casual Shirts"],
+    "attributes": {"material": "100% European flax linen", "care": "Machine wash cold, line dry"},
+    "alt_texts": [{"role": "HERO", "image_url": "https://img.example.com/linen/hero.jpg",
+                   "text": "White linen button-down shirt, front view, relaxed fit"}],
+    "sections": [
+      {"heading": "Fit & Sizing", "facts": [
+        {"key": "Fit", "value": "Relaxed through the chest and waist"},
+        {"key": "Length", "value": "Hits at the hip; can be worn untucked"}]},
+      {"heading": "FAQ & Conversational Q&A", "facts": [
+        {"key": "Is it good for hot weather?", "value": "Yes — linen is breathable and dries quickly."},
+        {"key": "Does it shrink?", "value": "Pre-washed; expect under 2% shrinkage."}]}
+    ]
+  },
+  {
+    "key": "https://shop.example.com/p/desk-lamp",
+    "model": "example-enricher-v1",
+    "name": "Adjustable LED Desk Lamp with USB-C Charging — Matte Black",
+    "attributes": {"material": "Powder-coated aluminium", "capacity": "800 lumen, 2700–6500 K"},
+    "sections": [
+      {"heading": "Specifications", "facts": [
+        {"key": "Brightness", "value": "800 lumens, 5 dimming levels"},
+        {"key": "Color temperature", "value": "2700 K to 6500 K"},
+        {"key": "Power", "value": "12 W LED, USB-C charging port"}]},
+      {"heading": "Use Cases", "facts": [
+        {"key": "Home office", "value": "Glare-free task lighting for long work sessions"}]}
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+# GS1 GTIN validity.
+#
+# These are machine-checkable with arithmetic and prefix comparison, which
+# is why Layer 0 is deterministic and free to run: no model call, no API
+# key, no per-scan cost.
+#
+# Source: GS1 General Specifications; Google Merchant Center GTIN rules.
+
+version: 1
+layer: 0
+source:
+  name: GS1 General Specifications / Merchant Center GTIN requirements
+  url: https://support.google.com/merchants/answer/6324461
+
+rules:
+  - code: GTIN_BAD_LENGTH
+    severity: disqualifying
+    description: a GTIN must be 8, 12, 13 or 14 digits.
+    valid_lengths: [8, 12, 13, 14]
+
+  - code: GTIN_NOT_NUMERIC
+    severity: disqualifying
+    description: a GTIN contains digits only, after spaces and hyphens are stripped.
+
+  - code: GTIN_CHECK_DIGIT
+    severity: disqualifying
+    description: >
+      The final digit must equal the GS1 check digit. Weights alternate
+      3,1,3,1 from the rightmost digit of the body; the check digit is
+      (10 - (sum mod 10)) mod 10.
+
+  - code: GTIN_RESTRICTED_PREFIX
+    severity: disqualifying
+    description: >
+      Restricted circulation numbers are not valid for public retail trade.
+      Prefixes are read on the 13-digit form; a GTIN-14 carries a packaging
+      indicator in position 1, so its trade item prefix starts at position 2.
+    prefixes: ["02", "04", "2"]
+
+  - code: GTIN_COUPON_PREFIX
+    severity: disqualifying
+    description: coupon and common-currency prefixes never identify a trade item.
+    prefixes: ["05", "98", "99"]

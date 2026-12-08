@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300"
+     role="img" aria-labelledby="t d">
+  <title id="t">Stage 0 sits in front of scoring</title>
+  <desc id="d">A product feed enters the Stage 0 eligibility gate. Products that
+  fail leave with a reason code and are never scored. Products that pass
+  continue to the scoring engine, which reports RVI, QAI, PCC and EVG before
+  and after enrichment.</desc>
+
+  <!-- own background, so the diagram reads on light and dark GitHub themes -->
+  <rect width="900" height="300" rx="10" fill="#fbfbfa"/>
+  <rect x="0.5" y="0.5" width="899" height="299" rx="10" fill="none" stroke="#e3e5e8"/>
+
+  <defs>
+    <marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#1d7a4f"/>
+    </marker>
+    <marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9c2b2b"/>
+    </marker>
+    <marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#6a7079"/>
+    </marker>
+  </defs>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+
+    <!-- feed -->
+    <rect x="22" y="126" width="120" height="50" rx="7" fill="#fff" stroke="#c9cdd2" stroke-width="1.5"/>
+    <text x="82" y="148" text-anchor="middle" font-size="13" fill="#17191c">Product</text>
+    <text x="82" y="164" text-anchor="middle" font-size="13" fill="#17191c">feed</text>
+
+    <path d="M146 151 L178 151" stroke="#6a7079" stroke-width="1.6" marker-end="url(#m)"/>
+
+    <!-- gate -->
+    <rect x="186" y="112" width="178" height="78" rx="8" fill="#eaf6ef" stroke="#1d7a4f" stroke-width="2"/>
+    <text x="275" y="137" text-anchor="middle" font-size="14" font-weight="650" fill="#1d7a4f">Stage 0 — gate</text>
+    <text x="275" y="156" text-anchor="middle" font-size="11.5" fill="#1d7a4f">can this be served?</text>
+    <text x="275" y="174" text-anchor="middle" font-size="11" fill="#45785e">binary · deterministic · no deps</text>
+
+    <!-- branches -->
+    <path d="M368 134 L404 86" stroke="#1d7a4f" stroke-width="1.6" marker-end="url(#g)"/>
+    <path d="M368 168 L404 216" stroke="#9c2b2b" stroke-width="1.6" marker-end="url(#r)"/>
+
+    <!-- scoring -->
+    <rect x="412" y="36" width="246" height="92" rx="8" fill="#fff" stroke="#c9cdd2" stroke-width="1.5"/>
+    <text x="535" y="56" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#1d7a4f">PASS</text>
+    <text x="535" y="77" text-anchor="middle" font-size="14" font-weight="650" fill="#17191c">Stage 1 — scoring engine</text>
+    <text x="535" y="96" text-anchor="middle" font-size="12" fill="#17191c">RVI · QAI · PCC · EVG</text>
+    <text x="535" y="114" text-anchor="middle" font-size="11" fill="#6a7079">before / after enrichment</text>
+
+    <!-- ineligible -->
+    <rect x="412" y="200" width="246" height="80" rx="8" fill="#fbeded" stroke="#9c2b2b" stroke-width="1.5"/>
+    <text x="535" y="220" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#9c2b2b">FAIL</text>
+    <text x="535" y="240" text-anchor="middle" font-size="13" font-weight="650" fill="#9c2b2b">Cannot be served</text>
+    <text x="535" y="257" text-anchor="middle" font-size="11" fill="#9c2b2b">GTIN_CHECK_DIGIT, REQUIRED_…</text>
+    <text x="535" y="272" text-anchor="middle" font-size="11" fill="#9c2b2b">never scored — fix these first</text>
+
+    <path d="M662 82 L694 82" stroke="#6a7079" stroke-width="1.6" marker-end="url(#m)"/>
+
+    <!-- output -->
+    <text x="702" y="70" font-size="12" font-weight="650" fill="#17191c">pre → post, Δ, η</text>
+    <text x="702" y="89" font-size="11" fill="#6a7079">per product and</text>
+    <text x="702" y="104" font-size="11" fill="#6a7079">per category</text>
+
+    <text x="450" y="160" font-size="11.5" font-style="italic" fill="#6a7079">A score computed on an ineligible product</text>
+    <text x="450" y="177" font-size="11.5" font-style="italic" fill="#6a7079">measures something nobody will ever see.</text>
+  </g>
+</svg>

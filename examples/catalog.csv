@@ -1,0 +1,6 @@
+url,product_id,title,brand,description,breadcrumbs,color,size,material,gender,on_sale,sku,gtin,image,more_images,price,sale_price,currency,stock
+https://shop.example.com/p/everyday-tote,P-100,Everyday Tote,Northwind,A roomy tote.,Women > Bags > Totes,Black,One Size,,Female,FALSE,NW-TOTE-BLK,0012345678905,https://img.example.com/tote/hero.jpg,"https://img.example.com/tote/side.jpg,https://img.example.com/tote/inside.jpg",129.00,,USD,14
+https://shop.example.com/p/trail-runner,P-200,Trail Runner 2,Northwind,,Men > Shoes > Running,Slate,9,,Male,TRUE,NW-TR2-9,0012345678912,https://img.example.com/trail/hero.jpg,,140.00,112.00,USD,3
+https://shop.example.com/p/trail-runner,P-200,Trail Runner 2,Northwind,,Men > Shoes > Running,Slate,10,,Male,TRUE,NW-TR2-10,0012345678912,,,140.00,112.00,USD,5
+https://shop.example.com/p/trail-runner,P-200,Trail Runner 2,Northwind,,Men > Shoes > Running,Slate,11,,Male,TRUE,NW-TR2-11,0012345678912,,,140.00,112.00,USD,0
+https://shop.example.com/p/stoneware-mug,P-300,Stoneware Mug,Hearth & Kiln,Mug.,Home > Kitchen > Drinkware,Sage,,,N/A,FALSE,HK-MUG-SAGE,,https://img.example.com/mug/hero.jpg,,24.00,,USD,0

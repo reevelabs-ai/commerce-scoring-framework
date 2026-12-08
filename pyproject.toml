@@ -1,0 +1,94 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "commerce-scoring-framework"
+dynamic = ["version"]
+description = "Measure what product-content enrichment is worth: retrieval visibility, answerability, persuasion and enrichment headroom, scored before and after."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Reeve Labs", email = "reevelabs1@gmail.com" }]
+keywords = [
+  "ecommerce", "product-content", "catalog", "enrichment", "search", "seo",
+  "aeo", "generative-engine-optimization", "llm", "scoring", "pim",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial :: Point-Of-Sale",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Text Processing :: Indexing",
+  "Typing :: Typed",
+]
+dependencies = [
+  "numpy>=1.22",
+  "scipy>=1.8",
+]
+
+[project.optional-dependencies]
+# Learned EVG headroom model (gradient boosting) instead of the analytic prior.
+ml = ["scikit-learn>=1.1"]
+# LLM question generation and cross-encoder judges for QAI.
+llm = [
+  "llama-index-core>=0.10",
+  "llama-index-llms-openai-like>=0.1",
+  "llama-index-llms-huggingface>=0.1",
+  "llama-index-llms-huggingface-api>=0.1",
+  "transformers>=4.38",
+  "torch>=2.1",
+]
+dev = [
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+  "ruff>=0.4",
+  "build>=1.0",
+]
+
+[project.scripts]
+csf = "commerce_scoring.channels.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/reevelabs-ai/commerce-scoring-framework"
+Documentation = "https://github.com/reevelabs-ai/commerce-scoring-framework/tree/main/docs"
+Issues = "https://github.com/reevelabs-ai/commerce-scoring-framework/issues"
+Changelog = "https://github.com/reevelabs-ai/commerce-scoring-framework/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/commerce_scoring/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/commerce_scoring"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "docs", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "UP006", "UP007", "UP035", "UP037", "UP045", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.coverage.run]
+source = ["commerce_scoring"]
+branch = true

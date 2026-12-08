@@ -1,0 +1,59 @@
+# Google Merchant Center required attributes.
+#
+# A product missing any of these cannot serve in ads or free listings, so
+# these are gate rules and never weighted components. Adding a rule here
+# requires a fixture in fixtures/ that isolates it.
+#
+# Source: Google Merchant Center product data specification.
+
+version: 1
+layer: 0
+source:
+  name: Google Merchant Center product data specification
+  url: https://support.google.com/merchants/answer/7052112
+
+rules:
+  - code: REQUIRED_ATTRIBUTE_MISSING
+    severity: disqualifying
+    description: >
+      Every product must carry id, title, description, link, image_link,
+      availability and price. Omission prevents the product serving.
+    attributes: [id, title, description, link, image_link, availability, price]
+
+  - code: AVAILABILITY_INVALID
+    severity: disqualifying
+    description: availability must be one of the accepted values.
+    attribute: availability
+    allowed: [in_stock, out_of_stock, preorder, backorder]
+
+  - code: PRICE_NO_CURRENCY
+    severity: disqualifying
+    description: price must carry an ISO 4217 currency code alongside the amount.
+    attribute: price
+
+  - code: PRICE_NOT_POSITIVE
+    severity: disqualifying
+    description: price amount must be above zero.
+    attribute: price
+
+  - code: PRICE_CURRENCY_INVALID
+    severity: disqualifying
+    description: currency must be a three-letter ISO 4217 code.
+    attribute: price
+
+  - code: URL_NOT_ABSOLUTE
+    severity: disqualifying
+    description: link and image_link must be absolute http or https URLs.
+    attributes: [link, image_link]
+
+  - code: TITLE_TOO_LONG
+    severity: warning
+    description: title above 150 characters is truncated.
+    attribute: title
+    limit: 150
+
+  - code: DESCRIPTION_TOO_LONG
+    severity: warning
+    description: description above 5000 characters is truncated.
+    attribute: description
+    limit: 5000

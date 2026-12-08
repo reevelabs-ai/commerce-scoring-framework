@@ -1,0 +1,64 @@
+{
+  "schema": {
+    "tenant_id": "demo-store",
+    "taxonomy_id": "site",
+    "external_source": "demo-feed",
+    "null_tokens": ["", "N/A", "null", "-"],
+    "attributes": {
+      "color":    {"ownership": "CUSTOMER_OWNED", "label": "Color"},
+      "size":     {"ownership": "CUSTOMER_OWNED", "multi_valued": true, "label": "Size"},
+      "material": {"ownership": "CONTESTED", "label": "Material"},
+      "gender":   {"data_type": "ENUM", "label": "Gender"},
+      "on_sale":  {"data_type": "BOOLEAN"},
+      "capacity": {"label": "Capacity"},
+      "care":     {"label": "Care instructions"}
+    }
+  },
+  "tabular": {
+    "key": "url",
+    "external_id": "product_id",
+    "name": "title",
+    "brand": "brand",
+    "description": "description",
+    "category": {"column": "breadcrumbs", "separator": ">"},
+    "attributes": {
+      "color": "color",
+      "size": {"column": "size", "per_row": true},
+      "material": "material",
+      "gender": "gender",
+      "on_sale": "on_sale"
+    },
+    "identifiers": {"SKU": {"column": "sku", "per_row": true}, "GTIN": "gtin"},
+    "media": [
+      {"column": "image", "role": "HERO"},
+      {"column": "more_images", "role": "ADDITIONAL", "split": "urls"}
+    ],
+    "offer": {
+      "price": "price",
+      "sale_price": "sale_price",
+      "currency": "currency",
+      "quantity": {"column": "stock", "aggregate": "sum"}
+    },
+    "varies_by": ["size"]
+  },
+  "markdown": {
+    "key_field": "url",
+    "model_field": "model",
+    "timestamp_field": "enriched_at",
+    "name_field": "name",
+    "category_field": "category",
+    "attribute_fields": ["material", "care", "capacity"],
+    "alt_text_section": "image_alt_texts",
+    "alt_text_prefix": "alt_text_img_"
+  },
+  "scoring": {
+    "exclude_attributes": ["on_sale"],
+    "description_field": "LONG_DESCRIPTION"
+  },
+  "metrics": {
+    "rvi": {"options": {}},
+    "qai": {"options": {}},
+    "pcc": {"options": {}},
+    "evg": {"options": {}}
+  }
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "key": "https://shop.example.com/p/linen-shirt",
+    "external_id": "P-400",
+    "name": "Linen Shirt",
+    "brand": "Northwind",
+    "category": ["Men", "Clothing", "Shirts"],
+    "attributes": {"color": "White", "size": ["S", "M", "L"]},
+    "identifiers": {"SKU": ["NW-LIN-S", "NW-LIN-M", "NW-LIN-L"]},
+    "media": [{"url": "https://img.example.com/linen/hero.jpg", "role": "HERO"}],
+    "offer": {"price": "68.00", "currency": "USD", "quantity": "22"},
+    "varies_by": ["size"]
+  },
+  {
+    "key": "https://shop.example.com/p/desk-lamp",
+    "external_id": "P-500",
+    "name": "Desk Lamp",
+    "brand": "Lumen Works",
+    "category": ["Home", "Lighting"],
+    "attributes": {"color": "Matte Black"},
+    "media": [{"url": "https://img.example.com/lamp/hero.jpg", "role": "HERO"}],
+    "offer": {"price": "89.00", "currency": "USD", "quantity": "7"}
+  }
+]

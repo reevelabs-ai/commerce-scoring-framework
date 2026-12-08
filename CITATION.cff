@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: Commerce Scoring Framework
+message: >-
+  If you use this software or the Stage 0 eligibility specification in your
+  work, please cite it as below.
+type: software
+authors:
+  - name: Reeve Labs
+    email: reevelabs1@gmail.com
+repository-code: https://github.com/reevelabs-ai/commerce-scoring-framework
+license: Apache-2.0
+version: 2.1.0
+abstract: >-
+  An offline, explainable measurement engine for e-commerce product content.
+  A binary eligibility gate (Stage 0) establishes whether a listing can be
+  served at all; four metrics then score retrieval visibility, answerability,
+  persuasion and expected visibility gain, before and after enrichment.
+keywords:
+  - e-commerce
+  - product content
+  - enrichment
+  - search
+  - answer engine optimization
+  - composite indicator
+  - data quality
