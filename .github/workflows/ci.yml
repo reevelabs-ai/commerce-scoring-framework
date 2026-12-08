@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests examples
+      - name: Generic-code guard (no client names or local paths in shipped code)
+        run: pytest -q tests/test_generic_main_code.py
+      - name: Tests
+        run: pytest -q --cov --cov-report=term-missing
+      - name: Examples
+        run: |
+          python examples/quickstart.py
+          csf score-dimensions --input examples/pairs.json --format summary
+
+  gate:
+    # Stage 0 must keep working with NO dependencies installed. The package is
+    # put on PYTHONPATH rather than pip-installed, so a numpy import inside the
+    # eligibility path fails here rather than in a user's CI.
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: No placeholders left unreplaced
+        run: python3 scripts/set_identity.py --check
+      - name: Clean fixtures must pass
+        run: |
+          python3 -m commerce_scoring.channels.cli gate tests/data/feeds/valid/feed.xml --quiet
+          python3 -m commerce_scoring.channels.cli gate tests/data/feeds/edge/feed.xml --quiet
+      - name: Invalid fixture must fail with exit 4
+        run: |
+          python3 -m commerce_scoring.channels.cli gate tests/data/feeds/invalid/feed.xml --quiet || code=$?
+          test "${code:-0}" -eq 4 || { echo "::error::expected exit 4, got ${code:-0}"; exit 1; }
+      - name: Mixed fixture must stay at 6 of 48
+        run: |
+          python3 -m commerce_scoring.channels.cli gate tests/data/feeds/mixed/feed.xml \
+            --format json > /tmp/gate.json || true
+          python3 - <<'EOF'
+          import json, sys
+          d = json.load(open("/tmp/gate.json"))
+          if (d["total"], d["ineligible"]) != (48, 6):
+              sys.exit(f"::error::mixed fixture drifted: {d['total']}/{d['ineligible']}")
+          if len(d["findings_by_code"]) != 6:
+              sys.exit("::error::mixed fixture no longer covers six distinct rules")
+          EOF
+      - name: Conditional GTIN rule fires only when asked
+        run: |
+          python3 -m commerce_scoring.channels.cli gate \
+            tests/data/feeds/require-gtin/feed.xml --quiet
+          python3 -m commerce_scoring.channels.cli gate \
+            tests/data/feeds/require-gtin/feed.xml --require-gtin --quiet || code=$?
+          test "${code:-0}" -eq 4 || { echo "::error::--require-gtin should have failed"; exit 1; }
+      - name: Threshold gates correctly
+        run: |
+          python3 -m commerce_scoring.channels.cli gate tests/data/feeds/mixed/feed.xml \
+            --fail-under 20 --quiet
+          python3 -m commerce_scoring.channels.cli gate tests/data/feeds/mixed/feed.xml \
+            --fail-under 5 --quiet || code=$?
+          test "${code:-0}" -eq 4 || { echo "::error::--fail-under 5 should have failed"; exit 1; }
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install build
+          python -m build
+          pip install dist/*.whl
+          csf --version
+          csf metrics
+          csf gate tests/data/feeds/edge/feed.xml --quiet
