@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,14 +40,17 @@ jobs:
     # Stage 0 must keep working with NO dependencies installed. The package is
     # put on PYTHONPATH rather than pip-installed, so a numpy import inside the
     # eligibility path fails here rather than in a user's CI.
+    #
+    # Pinned to 3.9 in a container because that is the oldest interpreter we
+    # claim, and it is what RHEL 9 ships as its system Python. GitHub removed
+    # 3.9 from the hosted runner images in January 2026, so setup-python can no
+    # longer provide it; the official image can.
     runs-on: ubuntu-latest
+    container: python:3.9
     env:
       PYTHONPATH: src
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.9"
       - name: No placeholders left unreplaced
         run: python3 scripts/set_identity.py --check
       - name: Clean fixtures must pass
