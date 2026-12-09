@@ -1,6 +1,6 @@
 <div align="center">
 
-# Commerce Scoring Framework
+# LiftWise
 
 **Measure what product-content enrichment is actually worth.**
 
